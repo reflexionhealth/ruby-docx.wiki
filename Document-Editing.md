@@ -9,7 +9,7 @@ Create a document and add some text.
     pg.add_text("Hello document!")
     doc.save_as("hello.docx")
 
-TODO: Screenshot
+![Screenshot of hello.docx](https://github.com/reflexionhealth/ruby-docx/blob/master/examples/hello-docx.png?raw=true)
 
 ### Text with emphasis
 
@@ -21,9 +21,11 @@ TODO: Screenshot
     pg.write_tab  # tabs in .docx files are not plain text
     pg.write_text("Three letter acronym")
 
-TODO: Screenshot
+![Screenshot of emphasis.docx](https://github.com/reflexionhealth/ruby-docx/blob/master/examples/emphasis-docx.png?raw=true)
 
-### A typical document
+### A detailed document
+![Screenshot of draft.docx](https://github.com/reflexionhealth/ruby-docx/blob/master/examples/draft-docx.png)
+
 ```ruby
 Numeric.extend(Docx::NumericExt)
 doc = Docx::Editor.new_document
@@ -60,12 +62,11 @@ doc.add_page_break
 # Some example text
 pg = doc.add_paragraph
 pg.set_style(:h2) # title, subtitle, and h1 .. h6 are in a blank document
-pg.add_text("Foreward")
+pg.add_bookmark("Foreword") # we can add bookmarks too!
+pg.add_text("Foreword")
 
 doc.add_paragraph.add_text("Blah blah blah ... ")
 doc.add_paragraph # an empty line
 doc.add_paragraph.add_text("Ja Ja Ja ... ")
 doc.save_as("draft.docx")
 ```
-
-TODO: Screenshot
