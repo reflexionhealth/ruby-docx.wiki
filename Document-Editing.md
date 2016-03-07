@@ -3,6 +3,7 @@ This page describes how to create typical documents with ruby-docx.
 ### A simple document
 Create a document and add some text.
 
+    require 'docx'
     doc = Docx::Editor.new_document
     pg = doc.add_paragraph
     pg.add_text("Hello document!")
@@ -10,30 +11,38 @@ Create a document and add some text.
 
 TODO: Screenshot
 
-### A typical document
+### Text with emphasis
 
+    pg = doc.add_paragraph
+    text = pg.add_text("TLA")
+    text.bold.val = Docx::True
+    text.color.val = "00FF00"
+    pg.add_run
+    pg.write_tab  # tabs in .docx files are not plain text
+    pg.write_text("Three letter acronym")
+
+TODO: Screenshot
+
+### A typical document
 ```ruby
 doc = Docx::Editor.new_document
 doc.define_list_style(:toc, Docx::Numbering.table_of_contents)
 doc.set_page_numbering(start: 0) # Let table of contents be page 0
 
-# Add the table of contents
-pg = doc.add_paragraph
-pg.set_font_size(Docx::Points * 8)
-pg.set_list_style(:toc)
-pg.add_text("Foreword")
-pg = doc.add_paragraph
-pg.set_font_size(Docx::Points * 8)
-pg.set_list_style(:toc)
-pg.add_text("Sections")
-pg = doc.add_paragraph
-pg.set_font_size(Docx::Points * 8)
-pg.set_list_style(:toc, indent: 1)
-pg.add_text("First Section")
-pg = doc.add_paragraph
-pg.set_font_size(Docx::Points * 8)
-pg.set_list_style(:toc, indent: 1)
-pg.add_text("Last Section", level: 10)
+# Add entries to the table of contents
+def entry(name, depth = 0)
+  pg = doc.add_paragraph
+  pg.set_font_size(Docx::Points * 8)
+  pg.set_list_style(:toc, indent: depth)
+  pg.add_text("Foreword")
+end
+entry("Foreword")
+entry("Sections")
+entry("All the stuff", 1)
+entry("What will be told", 2)
+entry("What is being told", 2)
+entry("What was told", 2)
+entry("Afterword")
 
 # Add a publisher note
 doc.add_horizontal_rule
