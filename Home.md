@@ -1,1 +1,1 @@
-Welcome to the ruby-docx wiki!
+See [Document Editing](https://github.com/reflexionhealth/ruby-docx/wiki/Document-Editing)
