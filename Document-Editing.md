@@ -15,8 +15,8 @@ TODO: Screenshot
 
     pg = doc.add_paragraph
     text = pg.add_text("TLA")
-    text.bold.val = Docx::True
-    text.color.val = "00FF00"
+    text.properties.bold.val = Docx::True
+    text.properties.color.val = "0000FF"
     pg.add_run
     pg.write_tab  # tabs in .docx files are not plain text
     pg.write_text("Three letter acronym")
