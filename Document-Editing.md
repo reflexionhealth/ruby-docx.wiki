@@ -34,7 +34,7 @@ def entry(doc, name, depth = 0)
   pg = doc.add_paragraph
   pg.set_font_size(Docx::Points * 8)
   pg.set_list_style(:toc, indent: depth)
-  pg.add_text("Foreword")
+  pg.add_text(name)
 end
 entry(doc, "Foreword")
 entry(doc, "Sections")
