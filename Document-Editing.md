@@ -30,19 +30,19 @@ doc.define_list_style(:toc, Docx::Numbering.table_of_contents)
 doc.set_page_numbering(start: 0) # Let table of contents be page 0
 
 # Add entries to the table of contents
-def entry(name, depth = 0)
+def entry(doc, name, depth = 0)
   pg = doc.add_paragraph
   pg.set_font_size(Docx::Points * 8)
   pg.set_list_style(:toc, indent: depth)
   pg.add_text("Foreword")
 end
-entry("Foreword")
-entry("Sections")
-entry("All the stuff", 1)
-entry("What will be told", 2)
-entry("What is being told", 2)
-entry("What was told", 2)
-entry("Afterword")
+entry(doc, "Foreword")
+entry(doc, "Sections")
+entry(doc, "All the stuff", 1)
+entry(doc, "What will be told", 2)
+entry(doc, "What is being told", 2)
+entry(doc, "What was told", 2)
+entry(doc, "Afterword")
 
 # Add a publisher note
 doc.add_horizontal_rule
