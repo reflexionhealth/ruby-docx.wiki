@@ -1,1 +1,1 @@
-See [Document Editing](https://github.com/reflexionhealth/ruby-docx/wiki/Document-Editing)
+See [Document Editing](https://github.com/reflexionhealth/ruby-docx/wiki/Document-Editing).
