@@ -53,7 +53,7 @@ doc.add_page_break
 # Some example text
 pg = doc.add_paragraph
 pg.set_style(:h1) # title, subtitle, and h1 .. h6 are in a blank document
-pg.add_text("Foreward")
+pg.add_text("Foreword")
 
 doc.add_paragraph.add_text("Blah blah blah ... ")
 doc.add_paragraph # an empty line
