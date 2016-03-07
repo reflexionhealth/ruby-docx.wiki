@@ -47,7 +47,7 @@ entry(doc, "Afterword")
 # Add a publisher note
 doc.add_horizontal_rule
 text = doc.add_paragraph.add_text('Published by "So and so and Company".')
-text.italic.val = Docx::True
+text.properties.italic.val = Docx::True
 doc.add_page_break
 
 # Some example text
